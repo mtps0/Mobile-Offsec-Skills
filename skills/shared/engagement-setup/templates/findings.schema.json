@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pentest-findings-v1",
+  "title": "Engagement finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "app", "platform", "title", "claim", "description", "evidence", "origin", "status", "severity_raw", "masvs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9_-]{2,20}$",
+      "description": "id_prefix plus sequential according to id_digits. The exact per-asset pattern is validated by scripts/validate_engagement.py against engagement.json."
+    },
+    "app": {
+      "type": "string",
+      "description": "asset code as declared in engagement.json"
+    },
+    "platform": { "type": "string", "enum": ["android", "ios", "api"] },
+    "title": { "type": "string", "minLength": 10 },
+    "claim": { "type": "string", "minLength": 20 },
+    "description": {
+      "type": "string", "minLength": 40, "maxLength": 400,
+      "description": "one or two sentences for the review table, in English"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "relative paths under evidence/, one folder per finding"
+    },
+    "origin": { "type": "string", "enum": ["static", "mobsf", "frida", "adb", "manual"] },
+    "status": {
+      "type": "string",
+      "enum": ["new", "confirmed", "accepted", "fp", "uncertain", "duplicate"]
+    },
+    "severity_raw": {
+      "type": "string",
+      "enum": ["Critical", "High", "Medium", "Low", "Info", "TBD"],
+      "description": "operator impression. The final severity is set by triage in verdicts.jsonl"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["confirmed", "likely", "needs-dynamic-confirmation"]
+    },
+    "masvs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^MASVS-[A-Z]+-[0-9]+$" },
+      "description": "MASVS v2 control identifiers the finding violates, primary control first, for example MASVS-STORAGE-1"
+    },
+    "cwe": { "type": ["string", "null"] },
+    "cvss_vector": { "type": ["string", "null"] },
+    "cvss_score": { "type": ["number", "null"] },
+    "attack_scenario": { "type": "string" },
+    "reproduction": { "type": "array", "items": { "type": "string" } },
+    "affected": { "type": "array", "items": { "type": "string" } },
+    "references": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" },
+    "duplicate_of": { "type": ["string", "null"] },
+    "found_at": { "type": "string" }
+  }
+}

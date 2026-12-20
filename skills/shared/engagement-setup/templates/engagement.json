@@ -1,0 +1,22 @@
+{
+  "engagement": "TODO-REFERENCE-FROM-CLIENT",
+  "client": "TODO",
+  "report": "single",
+  "classification": "CONFIDENTIAL",
+  "report_language": "en",
+  "window": { "from": "TODO", "to": "TODO" },
+  "ids": { "prefix": "MO-", "digits": 3, "shared": true },
+  "apps": [
+    {
+      "code": "APK1",
+      "name": "TODO",
+      "platform": "android",
+      "package": "TODO",
+      "version": "TODO",
+      "apk": "target/TODO.apk",
+      "apk_sha256": "TODO"
+    }
+  ],
+  "apis": [],
+  "notes": "TODO. One id space per engagement. Each finding carries env: api, android or ios."
+}
